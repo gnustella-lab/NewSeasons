@@ -1,0 +1,56 @@
+# NewSeasons Temperature Configuration
+# All calculations use Celsius. Display can be converted to Fahrenheit in config.yml.
+
+enabled: true
+
+display:
+  convert-to-fahrenheit: false
+
+# Base environmental temperature before biome, season, weather, light, and altitude modifiers.
+base: 18.0
+
+# Relative seasonal modifiers added to the base temperature.
+season-modifiers:
+  SPRING: 2.0
+  SUMMER: 7.0
+  FALL: -2.0
+  WINTER: -25.0
+
+# Environmental modifiers.
+modifiers:
+  weather:
+    rain: -4.0
+    storm: -5.0
+  time:
+    day-boost: 3.0
+    night-reduction: -5.0
+  light:
+    # Added per light level, up to level 15.
+    per-level: 0.25
+  armor:
+    leather-piece: 5.0
+    metal-piece: 1.0
+    netherite-piece: 0.75
+  water:
+    winter-summer: -10.0
+    spring-fall: -4.0
+  nether:
+    base-temperature: 40.0
+
+temperatureEventsEnabled: true
+
+effects:
+  freezing:
+    threshold: -20.0
+    damage: 1.0
+  very-cold:
+    threshold: -15.0
+  cold:
+    threshold: -10.0
+  optimal:
+    min: 15.0
+    max: 30.0
+  very-hot:
+    threshold: 60.0
+  burning:
+    threshold: 65.0

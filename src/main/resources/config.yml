@@ -1,0 +1,195 @@
+# NewSeasons Configuration
+
+# General Settings
+general:
+  # Enable debug messages
+  debug: false
+
+  # Empty means every world is enabled. Add world names to restrict the plugin.
+  enabled-worlds: []
+
+  # Default days per season (3 months * 30 days)
+  days-per-season: 90
+
+  # Enable season effects
+  enable-season-effects: true
+
+  # Enable biome color changes
+  enable-biome-colors: true
+
+  # Enable seasonal mob spawning
+  enable-seasonal-mobs: true
+
+  # Enable crop growth modifiers
+  enable-crop-modifiers: true
+
+  # Enable day/night cycle modifications
+  enable-day-night-cycle: true
+
+  # Enable player statistics tracking
+  enable-player-stats: true
+
+  # Enable seasonal achievements
+  enable-achievements: true
+
+  # Enable ambient seasonal effects (particles, sounds)
+  enable-ambient-effects: true
+
+# Season-specific settings
+seasons:
+  winter:
+    freeze-water: true
+    snow-instead-of-rain: true
+    spawn-winter-mobs: true
+    night-length: 13 # minutes
+    day-length: 7 # minutes
+
+  spring:
+    spawn-flowers: true
+    spawn-baby-animals: true
+    melt-snow: true
+
+  summer:
+    no-rain: true
+    fast-crop-growth: true
+    spawn-summer-mobs: true
+    night-length: 7 # minutes
+    day-length: 13 # minutes
+
+  fall:
+    frequent-rain: true
+    spawn-fall-mobs: true
+    spawn-mushrooms: true
+
+# Temperature Settings
+temperature:
+  # Base temperature calculation
+  enable-temperature-effects: true
+
+  # Show the current temperature in the action bar.
+  actionbar: true
+
+  # Temperature ranges (in Celsius)
+  extreme-cold-threshold: -20.0
+  cold-threshold: -10.0
+  comfortable-min: 15.0
+  comfortable-max: 30.0
+  hot-threshold: 45.0
+  extreme-heat-threshold: 60.0
+
+  # Environmental modifiers
+  altitude-effect: 0.03 # Temperature decrease per block above 64
+  water-cooling: 8.0 # Temperature decrease when in water
+  light-warming: 1.0 # Maximum warming from light sources
+
+  # Armor modifiers
+  leather-armor-bonus: 5.0
+  metal-armor-bonus: 1.0
+  netherite-armor-bonus: 0.75
+
+# Creative players are ignored by temperature effects unless this is enabled.
+creativeTemperatureEffects: false
+
+# Display temperatures in Fahrenheit while keeping internal calculations in Celsius.
+convertToFahrenheit: false
+
+# Seasonal weather settings. Per-season precipitation chances live in weather.yml.
+weather:
+  storm-duration-min: 3000
+  storm-duration-random: 5000
+  clear-duration: 12000
+  summer-thunder-chance: 0.15
+
+# Mob Spawning Settings
+mobs:
+  # Seasonal mob spawn rates (multipliers)
+  winter-mob-rate: 1.5
+  spring-mob-rate: 2.0
+  summer-mob-rate: 1.3
+  fall-mob-rate: 1.8
+
+  # Restrict opposite-season mobs
+  restrict-seasonal-mobs: true
+  seasonal-restriction-chance: 0.7
+
+  # Baby animal spawn rates in spring
+  spring-baby-animal-chance: 0.7
+
+# Crop Growth Settings
+crops:
+  # Growth rate modifiers by season
+  spring-growth-rate: 1.5
+  summer-growth-rate: 2.0
+  fall-growth-rate: 1.2
+  winter-growth-rate: 0.3
+
+  # Environmental factors
+  water-bonus: 1.3
+  light-bonus: 1.2
+  rain-bonus: 1.1
+
+  # Seasonal restrictions
+  winter-crop-restriction: 0.1
+
+# Visual Effects Settings
+effects:
+  # Particle settings
+  particle-density: 1.0
+  particle-range: 10
+
+  # Ambient effects frequency (in seconds)
+  ambient-particle-interval: 2
+  ambient-sound-interval: 10
+  environmental-effects-interval: 5
+
+  # Transition effects
+  enable-season-transitions: true
+  transition-duration: 10 # seconds
+
+# Day/Night Cycle Settings
+day-night:
+  # Enable seasonal day/night length changes
+  enable-seasonal-cycles: true
+
+  # Day lengths by season (in minutes)
+  winter-day-length: 7
+  winter-night-length: 13
+  spring-day-length: 10
+  spring-night-length: 10
+  summer-day-length: 13
+  summer-night-length: 7
+  fall-day-length: 9
+  fall-night-length: 11
+
+# Player Statistics Settings
+statistics:
+  # Enable different stat categories
+  track-survival-time: true
+  track-distance-traveled: true
+  track-farming-stats: true
+  track-building-stats: true
+  track-combat-stats: true
+  track-temperature-exposure: true
+
+  # Auto-save interval (in minutes)
+  auto-save-interval: 5
+
+  # Achievement notifications
+  broadcast-achievements: false
+  achievement-effects: true
+
+# Performance Settings
+performance:
+  # Chunk processing limits
+  max-chunks-per-tick: 5
+  max-blocks-per-chunk: 20
+
+  # Update frequencies (in ticks)
+  season-tick-interval: 20
+  temperature-update-interval: 20
+  crop-growth-interval: 100
+  effects-update-interval: 40
+
+  # Memory management
+  max-cached-players: 100
+  cleanup-interval: 6000 # 5 minutes

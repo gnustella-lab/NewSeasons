@@ -1,0 +1,55 @@
+name: NewSeasons
+version: 2.1.2
+main: com.newseasons.NewSeasonsPlugin
+api-version: "1.21"
+author: gnustella-lab
+description: A realistic seasons plugin with temperature system and calendar
+
+commands:
+  season:
+    description: Display current season information
+    usage: /season
+    permission: newseasons.getinfo
+  toggleseasoncolors:
+    description: Toggle season colors for yourself
+    usage: /toggleseasoncolors
+    permission: newseasons.toggleseasons
+  toggletemperature:
+    description: Toggle temperature display for yourself
+    usage: /toggletemperature
+    permission: newseasons.toggletemperature
+  ns:
+    description: Admin commands for NewSeasons
+    usage: /ns <subcommand>
+    permission: newseasons.admin
+  stats:
+    description: View your seasonal statistics and achievements
+    usage: /stats [achievements|season <name>|top <type> <season>|help]
+    permission: newseasons.stats
+  effects:
+    description: Manage seasonal visual effects
+    usage: /effects [toggle|spawn <type>|transition <from> <to>|status|help]
+    permission: newseasons.effects
+
+permissions:
+  newseasons.getinfo:
+    description: Allows using /season command
+    default: true
+  newseasons.toggleseasons:
+    description: Allows toggling season colors
+    default: true
+  newseasons.toggletemperature:
+    description: Allows toggling temperature display
+    default: true
+  newseasons.admin:
+    description: Allows using admin commands
+    default: op
+  newseasons.stats:
+    description: Allows viewing seasonal statistics
+    default: true
+  newseasons.effects:
+    description: Allows managing seasonal effects
+    default: true
+  newseasons.effects.admin:
+    description: Allows spawning effects and transitions
+    default: op

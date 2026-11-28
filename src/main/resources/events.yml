@@ -1,0 +1,52 @@
+# Event System Configuration
+
+events:
+  new-year:
+    name: "New Year Celebration"
+    day: 1
+    month: 1
+    color: "&e"
+    display: true
+    start-commands:
+      - "broadcast &6Happy New Year!"
+    end-commands: []
+    
+  spring-festival:
+    name: "Spring Festival"
+    day: 15
+    month: 3
+    color: "&a"
+    display: true
+    start-commands:
+      - "broadcast &aSpring Festival has begun!"
+    end-commands: []
+    
+  summer-solstice:
+    name: "Summer Solstice"
+    day: 21
+    month: 6
+    color: "&e"
+    display: true
+    start-commands:
+      - "broadcast &eThe longest day of the year!"
+    end-commands: []
+    
+  harvest-festival:
+    name: "Harvest Festival"
+    day: 1
+    month: 9
+    color: "&6"
+    display: true
+    start-commands:
+      - "broadcast &6Time to harvest the crops!"
+    end-commands: []
+    
+  winter-solstice:
+    name: "Winter Solstice"
+    day: 21
+    month: 12
+    color: "&b"
+    display: true
+    start-commands:
+      - "broadcast &bThe longest night of the year!"
+    end-commands: []
