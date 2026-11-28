@@ -1,54 +1,74 @@
 # NewSeasons
 
-A realistic seasons plugin for Minecraft with temperature, a calendar, crop growth,
-seasonal mobs and visual effects.
+NewSeasons adds a configurable seasonal cycle to Minecraft servers, with Spring, Summer, Fall, and Winter affecting temperature, weather, crop growth, mobs, day length, ambient effects, and player statistics.
 
-**Version 3.0.0** targets **Paper 26.3** and **Java 25**. It is built from the cleaned-up
-decompiled source of NewSeasons 2.1.1.
+The plugin is designed for server owners who want seasons to matter without requiring client-side mods or resource packs.
 
-## Requirements
+## Features
 
-- Paper 26.3 (or a compatible 26.3 build) at runtime
-- Java 25 or newer on the server
-- JDK 25 and Maven 3.9+ to build locally
+- Dynamic Spring, Summer, Fall, and Winter progression
+- Configurable calendar with months, days, and season length
+- Seasonal day and night lengths
+- Temperature system with action bar display
+- Celsius calculations with optional Fahrenheit display
+- Temperature effects for freezing, cold, comfortable, hot, and burning conditions
+- Biome temperature profiles through `biomeConfiguration`
+- Seasonal snow and winter freezing rules per biome
+- Configurable precipitation chances through `weather.yml`
+- Seasonal crop growth modifiers
+- Winter crop rules for greenhouse-style gameplay
+- Seasonal mob spawning and seasonal mob restrictions
+- Spring baby animal behavior
+- Ambient seasonal particles and sounds
+- Season transition effects
+- Player seasonal statistics and achievements
+- Terralith biome configuration installer through `/ns install terralith`
+- Fully English public-facing commands, descriptions, and default messages
 
-## Building
+## Commands
 
-```bash
-mvn clean package
-```
+- `/season` - Shows current season, date, temperature, and active events.
+- `/ns` - Shows NewSeasons admin commands.
+- `/ns set <spring|summer|fall|winter>` - Changes the current season.
+- `/ns setdate <dd/mm/yyyy>` - Changes the world date.
+- `/ns nextseason` - Advances to the next season.
+- `/ns disable` - Disables seasons in the current world.
+- `/ns restoreworld` - Restores the current world to default season data.
+- `/ns toggletemperature` - Toggles the temperature system for the current world.
+- `/ns getinfo` - Shows detailed season information.
+- `/ns install terralith` - Installs Terralith biome configuration files.
+- `/toggletemperature` - Toggles the personal temperature display.
+- `/toggleseasoncolors` - Toggles personal season color display.
+- `/stats` - Shows seasonal statistics.
+- `/stats achievements` - Shows achievement progress.
+- `/stats season <season>` - Shows statistics for a specific season.
+- `/stats top <type> <season|all>` - Shows leaderboards.
+- `/effects toggle` - Toggles personal ambient seasonal effects.
+- `/effects status` - Shows seasonal effects status.
+- `/effects spawn <bloom|harvest|frost|warmth|current>` - Spawns a seasonal effect.
+- `/effects transition <from> <to>` - Plays a season transition effect.
 
-The plugin jar is written to `target/newseasons-3.0.0.jar`. The Paper API is resolved
-from the PaperMC Maven repository configured in `pom.xml`.
+## Permissions
 
-## Continuous integration
+- `newseasons.getinfo` - Allows `/season`.
+- `newseasons.toggleseasons` - Allows `/toggleseasoncolors`.
+- `newseasons.toggletemperature` - Allows `/toggletemperature`.
+- `newseasons.admin` - Allows `/ns` admin commands.
+- `newseasons.stats` - Allows `/stats`.
+- `newseasons.effects` - Allows `/effects`.
+- `newseasons.effects.admin` - Allows admin-level effect actions.
 
-`.github/workflows/build.yml` builds the plugin with JDK 25 on every push and pull
-request. Builds triggered by a `v*` tag also attach the jar to that GitHub release.
+## Configuration
 
-## Changes in 3.0.0
+NewSeasons includes separate configuration files for the main plugin, calendar, events, temperature, weather, crops, mobs, and biome profiles.
 
-- Upgraded the target platform from Paper 1.21.1 / Java 17 to Paper 26.3 / Java 25.
-- Set `api-version` to `26.3` in `plugin.yml`.
-- Replaced the deprecated Bungee Chat action bar with Paper's native Adventure
-  `Player#sendActionBar`, preserving legacy color codes through
-  `LegacyComponentSerializer`.
-- Added a GitHub Actions build and release workflow.
+Important files:
 
-## Project layout
-
-```
-pom.xml                     Maven project (version 3.0.0)
-.github/workflows/          GitHub Actions build workflow
-src/main/java/              Plugin source code
-src/main/resources/         plugin.yml and bundled configuration files
-```
-
-## Source notes
-
-- Local variable names follow the conventions used by the CFR decompiler
-  (`n`, `l`, `string2`, `map2`, ...); the original names are not present in bytecode.
-- Minecraft section signs are written as Unicode escapes (`\u00a7`), which is the
-  same content in a different encoding.
-- Five decompilation artifacts were fixed in `NewSeasonsPlugin.java`,
-  `SeasonManager.java`, `TemperatureManager.java` and `StatsCommand.java`.
+- `config.yml` - Main feature toggles, world list, weather durations, day/night lengths, statistics, and performance settings.
+- `calendar.yml` - Month names and season-day settings.
+- `events.yml` - Calendar events and server commands.
+- `temperature.yml` - Temperature formula inputs, modifiers, and temperature effects.
+- `weather.yml` - Seasonal precipitation chances.
+- `crops.yml` - Crop growth and winter greenhouse behavior.
+- `mobs.yml` - Seasonal mob lists, spawn chance, and spawn radius.
+- `biomeConfiguration/*.yml` - Biome temperature, snow, freeze, and visual profile data.
