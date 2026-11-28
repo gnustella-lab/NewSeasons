@@ -10,9 +10,7 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import net.md_5.bungee.api.ChatMessageType;
-import net.md_5.bungee.api.chat.BaseComponent;
-import net.md_5.bungee.api.chat.TextComponent;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -70,7 +68,7 @@ public class TemperatureManager {
         this.playerTemperatures.put(player.getUniqueId(), d);
         if (this.plugin.getConfig().getBoolean("temperature.actionbar", true)) {
             String string = this.formatActionBarTemperature(player, d);
-            player.spigot().sendMessage(ChatMessageType.ACTION_BAR, (BaseComponent)new TextComponent(string));
+            player.sendActionBar(LegacyComponentSerializer.legacySection().deserialize(string));
         }
         this.applyTemperatureEffects(player, d);
         if (this.plugin.getPlayerStatsManager() != null) {
